@@ -15,3 +15,9 @@ jobs:
         
       - name: Run Python tests 
         run: python -m unittest discover -s tests -v
+
+      - name: Access API key 
+        env:
+          API_KEY: ${{ secrets.FOREX_API_KEY }}
+        run: | 
+          python -c "import os; print('API key configured:', bool(os.getenv('API_KEY')))"
